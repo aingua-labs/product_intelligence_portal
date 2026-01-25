@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Knowledge Gaps · Product Intelligence Portal</title><link rel="stylesheet" href="styles.css"/>
+  <style>
+    /* Max readability (tables) */
+    table { line-height: 1.35; }
+    th { font-size: 13px; }
+    td { font-size: 14px; }
+  </style>
+</head><body>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <img src="logo.png" alt="Viven"/>
+      <div>
+        <div class="brand-title">Product Intelligence Portal</div>
+        <div class="sub">Custom Twin usage → actionable product + knowledge decisions</div>
+      </div>
+    </div>
+  </div>
+  <nav>
+    <a class="" href="usage.html">Tab 1 · Usage Sankey</a>
+    <a class="active" href="gaps.html">Tab 2 · Knowledge Gaps</a>
+  </nav>
+</header>
+<main>
+  <div class="card">
+    <h2>Knowledge Gaps (Demand ≠ Confidence)</h2>
+    <div class="hint">Scores are percentile-based per Twin (0–100). Higher score = stronger gap signal in observed queries.
+    Downloads: <a class="link" href="knowledge_gaps_by_twin.csv" download>knowledge_gaps_by_twin.csv</a> ·
+    <a class="link" href="knowledge_gap_summary.csv" download>knowledge_gap_summary.csv</a></div>
+    <div style="margin-top:12px">
+      <label style="display:block;color:var(--muted);font-size:12px;margin-bottom:6px" for="twinSel">Filter by Twin</label>
+      <select id="twinSel"></select>
+    </div>
+  </div>
+  <div class="card"><h2>Gap Summary</h2><div class="hint">Top gap type per Twin (what to fix first).</div><table id="summaryTbl"></table></div>
+  <div class="card"><h2>Gap Detail</h2><div class="hint">Signals + scores used to compute gaps.</div><table id="detailTbl"></table></div>
+</main>
+<script>
+const GAP_ROWS = [{"twin_label": "Twin 01 (5bX79KPW)", "Twin": "5bX79KPW", "total_queries": 410, "unique_queries": 333, "concept_q": 10.0, "decision_q": 12.0, "find_q": 47.0, "insight_q": 31.0, "risk_cat_q": 97.0, "follow_q": 5.0, "update_q": 16.0, "score_concept_gap": 80, "score_decision_gap": 100, "score_insight_gap": 93, "score_action_gap": 100, "score_fragmentation": 13, "overall_gap_score": 77}, {"twin_label": "Twin 03 (MJawOna2)", "Twin": "MJawOna2", "total_queries": 171, "unique_queries": 143, "concept_q": 7.0, "decision_q": 4.0, "find_q": 4.0, "insight_q": 10.0, "risk_cat_q": 4.0, "follow_q": 0.0, "update_q": 0.0, "score_concept_gap": 87, "score_decision_gap": 87, "score_insight_gap": 67, "score_action_gap": 93, "score_fragmentation": 33, "overall_gap_score": 73}, {"twin_label": "Twin 02 (VyaKkWaJ)", "Twin": "VyaKkWaJ", "total_queries": 260, "unique_queries": 217, "concept_q": 40.0, "decision_q": 7.0, "find_q": 46.0, "insight_q": 8.0, "risk_cat_q": 0.0, "follow_q": 0.0, "update_q": 0.0, "score_concept_gap": 100, "score_decision_gap": 93, "score_insight_gap": 100, "score_action_gap": 37, "score_fragmentation": 27, "overall_gap_score": 71}, {"twin_label": "Twin 04 (9oPxdBPJ)", "Twin": "9oPxdBPJ", "total_queries": 67, "unique_queries": 50, "concept_q": 8.0, "decision_q": 1.0, "find_q": 6.0, "insight_q": 5.0, "risk_cat_q": 0.0, "follow_q": 0.0, "update_q": 4.0, "score_concept_gap": 93, "score_decision_gap": 80, "score_insight_gap": 80, "score_action_gap": 37, "score_fragmentation": 7, "overall_gap_score": 59}, {"twin_label": "Twin 09 (kErdY7a5)", "Twin": "kErdY7a5", "total_queries": 2, "unique_queries": 2, "concept_q": 0.0, "decision_q": 0.0, "find_q": 1.0, "insight_q": 0.0, "risk_cat_q": 0.0, "follow_q": 0.0, "update_q": 0.0, "score_concept_gap": 40, "score_decision_gap": 40, "score_insight_gap": 80, "score_action_gap": 37, "score_fragmentation": 73, "overall_gap_score": 54}, {"twin_label": "Twin 08 (wEAboRP9)", "Twin": "wEAboRP9", "total_queries": 4, "unique_queries": 4, "concept_q": 0.0, "decision_q": 0.0, "find_q": 0.0, "insight_q": 1.0, "risk_cat_q": 1.0, "follow_q": 0.0, "update_q": 0.0, "score_concept_gap": 40, "score_decision_gap": 40, "score_insight_gap": 33, "score_action_gap": 83, "score_fragmentation": 73, "overall_gap_score": 54}, {"twin_label": "Twin 06 (Jaw7yAa2)", "Twin": "Jaw7yAa2", "total_queries": 6, "unique_queries": 5, "concept_q": 0.0, "decision_q": 0.0, "find_q": 2.0, "insight_q": 1.0, "risk_cat_q": 1.0, "follow_q": 0.0, "update_q": 0.0, "score_concept_gap": 40, "score_decision_gap": 40, "score_insight_gap": 80, "score_action_gap": 83, "score_fragmentation": 20, "overall_gap_score": 53}, {"twin_label": "Twin 11 (5a1NbZXO)", "Twin": "5a1NbZXO", "total_queries": 1, "unique_queries": 1, "concept_q": 0.0, "decision_q": 0.0, "find_q": 0.0, "insight_q": 0.0, "risk_cat_q": 0.0, "follow_q": 0.0, "update_q": 0.0, "score_concept_gap": 40, "score_decision_gap": 40, "score_insight_gap": 33, "score_action_gap": 37, "score_fragmentation": 73, "overall_gap_score": 45}, {"twin_label": "Twin 12 (9Pg5z2X2)", "Twin": "9Pg5z2X2", "total_queries": 1, "unique_queries": 1, "concept_q": 0.0, "decision_q": 0.0, "find_q": 0.0, "insight_q": 0.0, "risk_cat_q": 0.0, "follow_q": 0.0, "update_q": 0.0, "score_concept_gap": 40, "score_decision_gap": 40, "score_insight_gap": 33, "score_action_gap": 37, "score_fragmentation": 73, "overall_gap_score": 45}, {"twin_label": "Twin 07 (nX3Y4vPN)", "Twin": "nX3Y4vPN", "total_queries": 4, "unique_queries": 4, "concept_q": 0.0, "decision_q": 0.0, "find_q": 0.0, "insight_q": 0.0, "risk_cat_q": 0.0, "follow_q": 0.0, "update_q": 0.0, "score_concept_gap": 40, "score_decision_gap": 40, "score_insight_gap": 33, "score_action_gap": 37, "score_fragmentation": 73, "overall_gap_score": 45}, {"twin_label": "Twin 10 (nX9wA2Py)", "Twin": "nX9wA2Py", "total_queries": 2, "unique_queries": 2, "concept_q": 0.0, "decision_q": 0.0, "find_q": 0.0, "insight_q": 1.0, "risk_cat_q": 0.0, "follow_q": 0.0, "update_q": 0.0, "score_concept_gap": 40, "score_decision_gap": 40, "score_insight_gap": 33, "score_action_gap": 37, "score_fragmentation": 73, "overall_gap_score": 45}, {"twin_label": "Twin 13 (oPx0NAPJ)", "Twin": "oPx0NAPJ", "total_queries": 1, "unique_queries": 1, "concept_q": 0.0, "decision_q": 0.0, "find_q": 0.0, "insight_q": 0.0, "risk_cat_q": 0.0, "follow_q": 0.0, "update_q": 0.0, "score_concept_gap": 40, "score_decision_gap": 40, "score_insight_gap": 33, "score_action_gap": 37, "score_fragmentation": 73, "overall_gap_score": 45}, {"twin_label": "Twin 14 (vEN0Wja3)", "Twin": "vEN0Wja3", "total_queries": 1, "unique_queries": 1, "concept_q": 0.0, "decision_q": 0.0, "find_q": 0.0, "insight_q": 0.0, "risk_cat_q": 0.0, "follow_q": 0.0, "update_q": 0.0, "score_concept_gap": 40, "score_decision_gap": 40, "score_insight_gap": 33, "score_action_gap": 37, "score_fragmentation": 73, "overall_gap_score": 45}, {"twin_label": "Twin 15 (wPpjDZX9)", "Twin": "wPpjDZX9", "total_queries": 1, "unique_queries": 1, "concept_q": 0.0, "decision_q": 0.0, "find_q": 0.0, "insight_q": 0.0, "risk_cat_q": 0.0, "follow_q": 0.0, "update_q": 0.0, "score_concept_gap": 40, "score_decision_gap": 40, "score_insight_gap": 33, "score_action_gap": 37, "score_fragmentation": 73, "overall_gap_score": 45}, {"twin_label": "Twin 05 (yXQZdzE1)", "Twin": "yXQZdzE1", "total_queries": 19, "unique_queries": 17, "concept_q": 0.0, "decision_q": 0.0, "find_q": 0.0, "insight_q": 5.0, "risk_cat_q": 1.0, "follow_q": 0.0, "update_q": 1.0, "score_concept_gap": 40, "score_decision_gap": 40, "score_insight_gap": 33, "score_action_gap": 73, "score_fragmentation": 40, "overall_gap_score": 45}];
+const SUMMARY_ROWS = [{"twin_label": "Twin 01 (5bX79KPW)", "Twin": "5bX79KPW", "overall_gap_score": 77, "total_queries": 410, "top_gap_type": "Decision memory gap", "top_gap_score": 100}, {"twin_label": "Twin 03 (MJawOna2)", "Twin": "MJawOna2", "overall_gap_score": 73, "total_queries": 171, "top_gap_type": "Action gap (Risk\u226bAction)", "top_gap_score": 93}, {"twin_label": "Twin 02 (VyaKkWaJ)", "Twin": "VyaKkWaJ", "overall_gap_score": 71, "total_queries": 260, "top_gap_type": "Concept clarity gap", "top_gap_score": 100}, {"twin_label": "Twin 04 (9oPxdBPJ)", "Twin": "9oPxdBPJ", "overall_gap_score": 59, "total_queries": 67, "top_gap_type": "Concept clarity gap", "top_gap_score": 93}, {"twin_label": "Twin 09 (kErdY7a5)", "Twin": "kErdY7a5", "overall_gap_score": 54, "total_queries": 2, "top_gap_type": "Insight gap (Find\u226bInsight)", "top_gap_score": 80}, {"twin_label": "Twin 08 (wEAboRP9)", "Twin": "wEAboRP9", "overall_gap_score": 54, "total_queries": 4, "top_gap_type": "Action gap (Risk\u226bAction)", "top_gap_score": 83}, {"twin_label": "Twin 06 (Jaw7yAa2)", "Twin": "Jaw7yAa2", "overall_gap_score": 53, "total_queries": 6, "top_gap_type": "Action gap (Risk\u226bAction)", "top_gap_score": 83}, {"twin_label": "Twin 11 (5a1NbZXO)", "Twin": "5a1NbZXO", "overall_gap_score": 45, "total_queries": 1, "top_gap_type": "Fragmentation gap", "top_gap_score": 73}, {"twin_label": "Twin 12 (9Pg5z2X2)", "Twin": "9Pg5z2X2", "overall_gap_score": 45, "total_queries": 1, "top_gap_type": "Fragmentation gap", "top_gap_score": 73}, {"twin_label": "Twin 07 (nX3Y4vPN)", "Twin": "nX3Y4vPN", "overall_gap_score": 45, "total_queries": 4, "top_gap_type": "Fragmentation gap", "top_gap_score": 73}, {"twin_label": "Twin 10 (nX9wA2Py)", "Twin": "nX9wA2Py", "overall_gap_score": 45, "total_queries": 2, "top_gap_type": "Fragmentation gap", "top_gap_score": 73}, {"twin_label": "Twin 13 (oPx0NAPJ)", "Twin": "oPx0NAPJ", "overall_gap_score": 45, "total_queries": 1, "top_gap_type": "Fragmentation gap", "top_gap_score": 73}, {"twin_label": "Twin 14 (vEN0Wja3)", "Twin": "vEN0Wja3", "overall_gap_score": 45, "total_queries": 1, "top_gap_type": "Fragmentation gap", "top_gap_score": 73}, {"twin_label": "Twin 15 (wPpjDZX9)", "Twin": "wPpjDZX9", "overall_gap_score": 45, "total_queries": 1, "top_gap_type": "Fragmentation gap", "top_gap_score": 73}, {"twin_label": "Twin 05 (yXQZdzE1)", "Twin": "yXQZdzE1", "overall_gap_score": 45, "total_queries": 19, "top_gap_type": "Action gap (Risk\u226bAction)", "top_gap_score": 73}];
+const uniq = (a)=>[...new Set(a)];
+const fmtInt = (x)=> (x===null||x===undefined) ? "" : Number(x).toLocaleString();
+const fmtScore = (x)=> '<span class="score">'+fmtInt(x)+'</span>';
+function buildSelect(){
+  const sel=document.getElementById('twinSel');
+  const twins=uniq(GAP_ROWS.map(r=>r.twin_label));
+  sel.innerHTML="";
+  sel.append(new Option("All Twins","__ALL__"));
+  twins.forEach(t=>sel.append(new Option(t,t)));
+  sel.addEventListener('change', ()=>render(sel.value));
+}
+function render(f){
+  const sTbl=document.getElementById('summaryTbl');
+  const dTbl=document.getElementById('detailTbl');
+  const sRows=(f==="__ALL__")?SUMMARY_ROWS:SUMMARY_ROWS.filter(r=>r.twin_label===f);
+  const dRows=(f==="__ALL__")?GAP_ROWS:GAP_ROWS.filter(r=>r.twin_label===f);
+  sTbl.innerHTML = '<tr><th>Twin</th><th>Total queries</th><th>Top gap type</th><th>Top gap score</th><th>Overall gap score</th></tr>' +
+    sRows.map(r=>`<tr><td>${r.twin_label}</td><td>${fmtInt(r.total_queries)}</td><td><span class="badge">${r.top_gap_type}</span></td><td>${fmtScore(r.top_gap_score)}</td><td>${fmtScore(r.overall_gap_score)}</td></tr>`).join("");
+  dTbl.innerHTML = '<tr><th>Twin</th><th>Total</th><th>Unique queries</th><th>Signals</th><th>Scores (0–100)</th><th>Overall</th></tr>' +
+    dRows.map(r=>`<tr><td>${r.twin_label}</td><td>${fmtInt(r.total_queries)}</td><td>${fmtInt(r.unique_queries)}</td>
+      <td>Concept: ${fmtInt(r.concept_q)}<br/>Decision: ${fmtInt(r.decision_q)}<br/>Find: ${fmtInt(r.find_q)} · Insight: ${fmtInt(r.insight_q)}<br/>Risk(cat): ${fmtInt(r.risk_cat_q)} · Follow: ${fmtInt(r.follow_q)} · Update: ${fmtInt(r.update_q)}</td>
+      <td>Concept ${fmtScore(r.score_concept_gap)}<br/>Decision ${fmtScore(r.score_decision_gap)}<br/>Insight ${fmtScore(r.score_insight_gap)}<br/>Action ${fmtScore(r.score_action_gap)}<br/>Fragment ${fmtScore(r.score_fragmentation)}</td>
+      <td>${fmtScore(r.overall_gap_score)}</td></tr>`).join("");
+}
+buildSelect(); render("__ALL__");
+</script>
+</body></html>

@@ -1,0 +1,16 @@
+twin_label,Twin,overall_gap_score,total_queries,top_gap_type,top_gap_score
+Twin 01 (5bX79KPW),5bX79KPW,77,410,Decision memory gap,100
+Twin 03 (MJawOna2),MJawOna2,73,171,Action gap (Risk≫Action),93
+Twin 02 (VyaKkWaJ),VyaKkWaJ,71,260,Concept clarity gap,100
+Twin 04 (9oPxdBPJ),9oPxdBPJ,59,67,Concept clarity gap,93
+Twin 09 (kErdY7a5),kErdY7a5,54,2,Insight gap (Find≫Insight),80
+Twin 08 (wEAboRP9),wEAboRP9,54,4,Action gap (Risk≫Action),83
+Twin 06 (Jaw7yAa2),Jaw7yAa2,53,6,Action gap (Risk≫Action),83
+Twin 11 (5a1NbZXO),5a1NbZXO,45,1,Fragmentation gap,73
+Twin 12 (9Pg5z2X2),9Pg5z2X2,45,1,Fragmentation gap,73
+Twin 07 (nX3Y4vPN),nX3Y4vPN,45,4,Fragmentation gap,73
+Twin 10 (nX9wA2Py),nX9wA2Py,45,2,Fragmentation gap,73
+Twin 13 (oPx0NAPJ),oPx0NAPJ,45,1,Fragmentation gap,73
+Twin 14 (vEN0Wja3),vEN0Wja3,45,1,Fragmentation gap,73
+Twin 15 (wPpjDZX9),wPpjDZX9,45,1,Fragmentation gap,73
+Twin 05 (yXQZdzE1),yXQZdzE1,45,19,Action gap (Risk≫Action),73

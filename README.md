@@ -1,2 +1,1 @@
-# product_intelligence_portal
-product_intelligence_portal
+Viven Product Intelligence Portal (Static). Deploy via GitHub Pages: main/root.

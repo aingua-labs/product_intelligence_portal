@@ -1,0 +1,16 @@
+twin_label,Twin,total_queries,unique_queries,concept_q,decision_q,find_q,insight_q,risk_cat_q,follow_q,update_q,score_concept_gap,score_decision_gap,score_insight_gap,score_action_gap,score_fragmentation,overall_gap_score
+Twin 01 (5bX79KPW),5bX79KPW,410,333,10.0,12.0,47.0,31.0,97.0,5.0,16.0,80,100,93,100,13,77
+Twin 03 (MJawOna2),MJawOna2,171,143,7.0,4.0,4.0,10.0,4.0,0.0,0.0,87,87,67,93,33,73
+Twin 02 (VyaKkWaJ),VyaKkWaJ,260,217,40.0,7.0,46.0,8.0,0.0,0.0,0.0,100,93,100,37,27,71
+Twin 04 (9oPxdBPJ),9oPxdBPJ,67,50,8.0,1.0,6.0,5.0,0.0,0.0,4.0,93,80,80,37,7,59
+Twin 09 (kErdY7a5),kErdY7a5,2,2,0.0,0.0,1.0,0.0,0.0,0.0,0.0,40,40,80,37,73,54
+Twin 08 (wEAboRP9),wEAboRP9,4,4,0.0,0.0,0.0,1.0,1.0,0.0,0.0,40,40,33,83,73,54
+Twin 06 (Jaw7yAa2),Jaw7yAa2,6,5,0.0,0.0,2.0,1.0,1.0,0.0,0.0,40,40,80,83,20,53
+Twin 11 (5a1NbZXO),5a1NbZXO,1,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,40,40,33,37,73,45
+Twin 12 (9Pg5z2X2),9Pg5z2X2,1,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,40,40,33,37,73,45
+Twin 07 (nX3Y4vPN),nX3Y4vPN,4,4,0.0,0.0,0.0,0.0,0.0,0.0,0.0,40,40,33,37,73,45
+Twin 10 (nX9wA2Py),nX9wA2Py,2,2,0.0,0.0,0.0,1.0,0.0,0.0,0.0,40,40,33,37,73,45
+Twin 13 (oPx0NAPJ),oPx0NAPJ,1,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,40,40,33,37,73,45
+Twin 14 (vEN0Wja3),vEN0Wja3,1,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,40,40,33,37,73,45
+Twin 15 (wPpjDZX9),wPpjDZX9,1,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,40,40,33,37,73,45
+Twin 05 (yXQZdzE1),yXQZdzE1,19,17,0.0,0.0,0.0,5.0,1.0,0.0,1.0,40,40,33,73,40,45
